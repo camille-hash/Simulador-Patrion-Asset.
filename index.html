@@ -1,0 +1,1541 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Patrion Asset | Simulador Patrimonial Estratégico</title>
+  <style>
+    :root {
+      --bg: #FAF8F3;
+      --paper: #FFFFFF;
+      --paper-warm: #F8F6F1;
+      --panel-soft: rgba(255, 255, 255, 0.72);
+      --line: #E6E0D5;
+      --line-soft: rgba(30, 30, 28, 0.08);
+      --text: #1E1E1C;
+      --muted: #6F6A61;
+      --soft: #3F3B35;
+      --gold: #B89B5E;
+      --green: #4B7A58;
+      --red: #9B4F4E;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-weight: 380;
+    }
+    button, input, select { font: inherit; }
+
+    .page {
+      min-height: 100vh;
+      padding: 48px 24px 72px;
+      background: var(--bg);
+    }
+    .wrap {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+      display: grid;
+      gap: 56px;
+    }
+    .section {
+      border: 1px solid rgba(230, 224, 213, 0.72);
+      border-radius: 2px;
+      background: var(--paper);
+      box-shadow: 0 16px 42px rgba(44, 35, 20, 0.024);
+    }
+    .section-inner { padding: clamp(28px, 4.6vw, 58px); }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+    }
+    .hero {
+      min-height: 430px;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: clamp(34px, 6vw, 92px);
+      align-items: center;
+    }
+    .brand-lockup { display: grid; gap: 18px; align-content: center; opacity: 0.9; }
+    .brand-lockup img {
+      width: 128px;
+      max-width: 100%;
+      opacity: 0.9;
+      display: block;
+    }
+    .hero h1 {
+      margin: 0;
+      max-width: 680px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(30px, 3.8vw, 52px);
+      line-height: 1.18;
+      letter-spacing: -0.2px;
+      font-weight: 400;
+    }
+    .hero-subtitle {
+      margin: 30px 0 0;
+      max-width: 760px;
+      color: var(--muted);
+      font-size: clamp(16px, 1.55vw, 19px);
+      line-height: 1.72;
+      font-weight: 340;
+    }
+    .hero-complement {
+      margin-top: 22px;
+      color: var(--soft);
+      font-size: 15px;
+      letter-spacing: 0.1px;
+      line-height: 1.65;
+      padding-left: 18px;
+      border-left: 2px solid var(--gold);
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 42px;
+    }
+    .button {
+      border: 1px solid var(--gold);
+      border-radius: 999px;
+      padding: 12px 18px;
+      color: var(--text);
+      background: transparent;
+      font-weight: 480;
+      cursor: pointer;
+      letter-spacing: 0.02em;
+    }
+    .button.secondary {
+      color: var(--text);
+      background: transparent;
+      border-color: var(--line);
+    }
+    .button:hover { border-color: var(--gold); }
+    .button.secondary:hover { border-color: var(--gold); }
+    .guide {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      border: none;
+      background: transparent;
+      box-shadow: none;
+    }
+    .guide h2, .impact h2, .chart h2, .climax h2, .closing h2 {
+      margin: 10px 0 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(28px, 4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: 0;
+      font-weight: 400;
+    }
+    .guide-list {
+      margin: 26px auto 0;
+      padding: 0;
+      max-width: 620px;
+      display: grid;
+      gap: 16px;
+      color: var(--soft);
+      font-size: 18px;
+      line-height: 1.82;
+      list-style: none;
+      text-align: left;
+    }
+    .guide-list li {
+      padding-left: 22px;
+      position: relative;
+    }
+    .guide-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.72em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 0.94fr 1.06fr;
+      gap: 46px;
+      align-items: start;
+    }
+    .head {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 42px;
+    }
+    .head h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(26px, 3vw, 38px);
+      line-height: 1.16;
+      font-weight: 400;
+    }
+    .head p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.85;
+      font-weight: 340;
+    }
+    .inputs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 28px;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 520;
+    }
+    .control {
+      width: 100%;
+      min-height: 48px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 11px 0;
+      outline: none;
+      accent-color: var(--gold);
+    }
+    .control:focus {
+      border-color: rgba(217, 189, 122, 0.72);
+      background: transparent;
+    }
+    .control option { background: var(--paper); color: var(--text); }
+    .month-fine-control {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+    .month-step {
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      line-height: 1;
+      font-weight: 380;
+    }
+    .month-input {
+      width: 86px;
+      min-height: 30px;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--text);
+      text-align: center;
+      outline: none;
+      font-size: 13px;
+    }
+    .month-suffix {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .impact {
+      background: var(--paper-warm);
+      border-color: transparent;
+    }
+    .impact-lines {
+      margin-top: 26px;
+      display: grid;
+      gap: 18px;
+      color: var(--soft);
+      font-size: clamp(18px, 2.1vw, 25px);
+      line-height: 1.55;
+      font-weight: 380;
+    }
+    .impact-lines strong {
+      color: #8F7A4D;
+      font-weight: 500;
+    }
+    .impact-note {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 34px 46px;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+    .metric {
+      min-height: 154px;
+      padding: 30px 0 0;
+      border: 0;
+      border-right: 0;
+      border-bottom: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .metric.feature {
+      background: transparent;
+    }
+    .metric-label {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 620;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .metric-value {
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(22px, 2.4vw, 32px);
+      line-height: 1.08;
+      font-weight: 400;
+      overflow-wrap: anywhere;
+    }
+    .metric.feature .metric-value { color: var(--text); }
+    .metric.positive .metric-value { color: var(--green); }
+    .metric.negative .metric-value { color: var(--red); }
+    .metric-copy {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.72;
+      font-weight: 340;
+    }
+    .chart-panel { padding-top: 6px; }
+    .chart-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+    .chart-total {
+      color: #8F7A4D;
+      font-size: clamp(26px, 3vw, 42px);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 400;
+      white-space: nowrap;
+    }
+    .line-chart {
+      width: 100%;
+      height: 300px;
+      max-height: 320px;
+      display: block;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #FFFEFB 0%, #FAF8F3 100%);
+    }
+    .chart-grid {
+      stroke: rgba(30, 30, 28, 0.055);
+      stroke-width: 0.8;
+    }
+    .chart-axis-line {
+      stroke: rgba(30, 30, 28, 0.22);
+      stroke-width: 1;
+    }
+    .chart-axis-label {
+      fill: var(--muted);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 9px;
+      font-weight: 360;
+      opacity: 0.82;
+    }
+    .chart-point-label {
+      fill: var(--muted);
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 9px;
+      font-weight: 380;
+      opacity: 0.86;
+    }
+    .chart-marker-base { fill: var(--gold); }
+    .chart-marker-conservative { fill: #7F7667; }
+    .chart-legend {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 22px 0 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .legend-item {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .legend-line {
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+      display: inline-block;
+    }
+    .legend-line.conservative {
+      background: #7F7667;
+    }
+    .axis {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .chart-caption {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.75;
+    }
+    .climax {
+      text-align: center;
+      background: #F3EFE5;
+      border-color: transparent;
+    }
+    .climax p, .closing p {
+      margin: 24px auto 0;
+      max-width: 780px;
+      color: var(--soft);
+      font-size: clamp(18px, 2vw, 24px);
+      line-height: 1.72;
+    }
+    .scenario-list { display: grid; gap: 20px; }
+    .scenario {
+      display: grid;
+      grid-template-columns: minmax(210px, 1fr) minmax(170px, 0.9fr) minmax(130px, auto);
+      gap: 26px;
+      align-items: center;
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+    }
+    .scenario:first-child { border-top: 0; }
+    .scenario strong { font-size: 17px; font-weight: 560; }
+    .scenario span {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.62;
+    }
+    .bar-wrap {
+      height: 4px;
+      border-radius: 999px;
+      background: #EFEAE0;
+      overflow: hidden;
+    }
+    .bar { height: 100%; border-radius: 999px; }
+    .bar.pos { background: var(--green); }
+    .bar.neg { background: var(--red); }
+    .positive-text { color: var(--green); }
+    .negative-text { color: var(--red); }
+    .gold-text { color: #8F7A4D; }
+    .neutral-text { color: var(--text); }
+    .metric.gold .metric-value { color: #8F7A4D; }
+    .metric.neutral .metric-value { color: var(--text); }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid var(--line);
+      color: var(--soft);
+      font-size: 14px;
+    }
+    .comparison-table th,
+    .comparison-table td {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .comparison-table th {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 620;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+    .comparison-table td:nth-child(2),
+    .comparison-table td:nth-child(3) {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      font-size: 19px;
+      font-weight: 400;
+    }
+    .decision-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .decision-item {
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+    }
+    .decision-item strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 560;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .decision-item span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .investor-profile {
+      margin-top: 38px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      border-top: 1px solid var(--line);
+      padding-top: 30px;
+    }
+    .investor-profile h3 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      font-weight: 400;
+    }
+    .investor-profile p,
+    .decision-final {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+    .decision-final {
+      margin-top: 34px;
+      color: var(--soft);
+      font-size: clamp(17px, 2vw, 22px);
+    }
+    .closing {
+      text-align: center;
+      border-color: var(--line);
+      background: transparent;
+      box-shadow: none;
+    }
+    .strategy-tabs {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    .tab-button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 420;
+      letter-spacing: 0.01em;
+    }
+    .tab-button.active {
+      color: var(--text);
+      border-color: rgba(184, 155, 94, 0.55);
+    }
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: grid;
+      gap: 56px;
+    }
+    .tab-button.active {
+      color: var(--text);
+      border-color: rgba(184, 155, 94, 0.55);
+      background: transparent;
+    }
+    .line-chart polygon { fill: rgba(184,155,94,0.10); }
+    #chartLine,
+    #traditionalChartLine,
+    #comparisonPatrionLine {
+      stroke: var(--gold);
+    }
+    #chartLineConservative,
+    #traditionalChartLineConservative,
+    #comparisonTraditionalLine {
+      stroke: #7F7667;
+    }
+    .chart-marker-base { fill: var(--gold); }
+    .chart-marker-conservative { fill: #7F7667; }
+    .metric.feature .metric-value,
+    .metric.positive .metric-value,
+    .positive-text {
+      color: var(--green);
+    }
+    .negative-text,
+    .metric.negative .metric-value {
+      color: var(--red);
+    }
+    .comparison-table td:nth-child(2),
+    .comparison-table td:nth-child(3),
+    .neutral-text,
+    .metric.neutral .metric-value {
+      color: var(--text);
+    }
+    .closing {
+      background: transparent;
+    }
+
+    .presentation .guide,
+    .presentation .inputs-card,
+    .presentation .dashboard-card,
+    .presentation .scenario-card,
+    .presentation #comparisonSection,
+    .presentation .closing,
+    .presentation .actions .secondary {
+      display: none;
+    }
+    .presentation .wrap { max-width: 1100px; gap: 44px; }
+    .presentation .hero { min-height: 380px; }
+    .presentation .two-col { grid-template-columns: 1fr; }
+    .presentation .impact .section-inner,
+    .presentation .chart .section-inner,
+    .presentation .climax .section-inner {
+      padding: clamp(28px, 5vw, 58px);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .two-col { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .metrics { grid-template-columns: 1fr; }
+      .scenario { grid-template-columns: 1fr; }
+      .chart-top { display: grid; }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 18px 12px 36px; }
+      .wrap { gap: 38px; }
+      .section-inner { padding: 22px; }
+      .hero h1 { font-size: 34px; line-height: 1.2; }
+      .hero-subtitle { font-size: 16px; }
+      .inputs { grid-template-columns: 1fr; }
+      .metric { min-height: 0; padding: 22px 0; background: transparent; border-right: 0; }
+      .metrics { border-left: 0; }
+      .line-chart { height: 260px; }
+      .chart-total { white-space: normal; }
+      .comparison-table { font-size: 13px; }
+      .comparison-table th,
+      .comparison-table td { padding: 14px 0; }
+      .comparison-table td:nth-child(2),
+      .comparison-table td:nth-child(3) { font-size: 16px; }
+      .decision-grid,
+      .investor-profile { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .actions, .inputs-card, .scenario-card, .closing { display: none !important; }
+      .page { padding: 0; background: var(--bg); }
+      .section { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app" class="page">
+    <div class="wrap">
+      <section class="section hero presentation-hero">
+        <div class="section-inner hero-grid">
+          <div class="brand-lockup">
+            <img src="patrion-logo.png" alt="Patrion Asset">
+            <div class="eyebrow">Simulador Patrimonial Estratégico</div>
+          </div>
+          <div>
+            <h1>Patrimônio não se compra. Se constrói.</h1>
+            <p class="hero-subtitle">Este simulador mostra como transformar renda em patrimônio com estratégia, previsibilidade e visão de longo prazo.</p>
+            <div class="hero-complement">Carta como ferramenta. Ativo como fonte de renda. Patrimônio como consequência.</div>
+            <div class="actions">
+              <button class="button" id="presentationBtn">Modo apresentação</button>
+              <button class="button secondary" onclick="window.print()">Preparar PDF da reunião</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide">
+        <div class="section-inner">
+          <div class="eyebrow">Leitura guiada</div>
+          <h2>Em poucos minutos, você vai entender:</h2>
+          <ul class="guide-list">
+            <li>Se este ativo se paga sozinho</li>
+            <li>Quanto ele pode gerar de renda mensal</li>
+            <li>Como isso evolui ao longo dos anos</li>
+            <li>E o que acontece quando você escala essa estratégia</li>
+          </ul>
+        </div>
+      </section>
+
+      <nav class="strategy-tabs" aria-label="Estratégias patrimoniais">
+        <button class="tab-button active" type="button" data-tab="short">Short Stay / Airbnb</button>
+        <button class="tab-button" type="button" data-tab="carta">Venda de Carta Contemplada</button>
+      </nav>
+
+      <div class="tab-panel active" id="tab-short">
+      <div class="two-col">
+        <section class="section inputs-card">
+          <div class="section-inner">
+            <div class="head">
+              <div class="eyebrow">Premissas</div>
+              <h2>Defina o ponto de partida</h2>
+              <p>Ajuste os principais dados da operação. A leitura financeira considera custos, ocupação, parcela, fluxo e evolução patrimonial.</p>
+            </div>
+            <div class="inputs" id="inputs"></div>
+          </div>
+        </section>
+
+        <section class="section impact presentation-impact">
+          <div class="section-inner">
+            <div class="eyebrow">Leitura inicial</div>
+            <h2>A decisão começa pela clareza do fluxo.</h2>
+            <div class="impact-lines" id="impact"></div>
+            <p class="impact-note">A leitura considera receita estimada, vacância implícita pela ocupação, taxas, custos operacionais, gestão, manutenção e parcela pós-contemplação.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="section dashboard-card">
+        <div class="section-inner">
+          <div class="head">
+            <div class="eyebrow">Leitura patrimonial</div>
+            <h2>Números para decisão, não para distração.</h2>
+            <p>Cada indicador responde a uma pergunta prática da reunião: capacidade de renda, necessidade de complemento, capital investido e construção patrimonial.</p>
+          </div>
+          <div class="metrics" id="dashboard"></div>
+        </div>
+      </section>
+
+      <section class="section chart presentation-chart">
+        <div class="section-inner chart-panel">
+          <div class="chart-top">
+            <div>
+              <div class="eyebrow">Patrimônio projetado ao longo do tempo</div>
+              <h2>Evolução patrimonial</h2>
+            </div>
+            <strong class="chart-total" id="chartTotal"></strong>
+          </div>
+          <div class="chart-legend" aria-label="Legenda do gráfico">
+            <span class="legend-item"><i class="legend-line"></i><span id="baseLegend">Estratégico: valorização de 10% a.a.</span></span>
+            <span class="legend-item"><i class="legend-line conservative"></i>Conservador: valorização de 5% a.a.</span>
+          </div>
+          <svg class="line-chart" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid meet" aria-label="Gráfico de evolução patrimonial com cenário base e conservador">
+            <g id="chartGrid"></g>
+            <g id="chartAxes"></g>
+            <polygon id="chartArea" fill="rgba(184,155,94,0.10)"></polygon>
+            <polyline id="chartLineConservative" fill="none" stroke="#7F7667" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <polyline id="chartLine" fill="none" stroke="#B89B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <g id="chartMarkers"></g>
+          </svg>
+          <div class="axis"><span>Ano 0</span><span id="lastYear"></span></div>
+          <p class="chart-caption">Construção baseada em valorização, consistência e leitura de longo prazo.</p>
+        </div>
+      </section>
+
+      <section class="section climax presentation-climax">
+        <div class="section-inner">
+          <div class="eyebrow">Escala patrimonial</div>
+          <h2>Agora imagine repetir essa estrutura 3, 5 ou mais vezes.</h2>
+          <p>É assim que patrimônio deixa de ser aquisição e passa a ser construção.</p>
+        </div>
+      </section>
+
+      <section class="section scenario-card">
+        <div class="section-inner">
+          <div class="head">
+            <div class="eyebrow">Leitura de Cenários Patrion</div>
+            <h2>Leitura de Cenários</h2>
+            <p>Uma boa decisão patrimonial precisa ser consistente em diferentes níveis de ocupação e diária.</p>
+          </div>
+          <p class="impact-note">Cenários baseados em dados reais de mercado de São Paulo, considerando ativos mobiliados e bem localizados.</p>
+          <p class="impact-note">Os valores apresentados nos cenários representam o fluxo mensal estimado após ocupação, custos operacionais, gestão, manutenção, condomínio/IPTU/contas e parcela pós-contemplação. Não representam a receita bruta da locação.</p>
+          <div class="scenario-list" id="scenarios"></div>
+        </div>
+      </section>
+
+      <section class="section closing">
+        <div class="section-inner">
+          <div class="eyebrow">Fechamento</div>
+          <h2>Decisões patrimoniais não devem ser emocionais.</h2>
+          <p>Este simulador existe para transformar intenção em estratégia.</p>
+        </div>
+      </section>
+      </div>
+
+      <div class="tab-panel" id="tab-tradicional" hidden>
+        <div class="two-col">
+          <section class="section">
+            <div class="section-inner">
+              <div class="head">
+                <div class="eyebrow">Premissas</div>
+                <h2>Locação Tradicional</h2>
+                <p>Estruture uma leitura de renda mensal previsível, considerando vacância, custos recorrentes, parcela e valorização patrimonial.</p>
+              </div>
+              <div class="inputs" id="traditionalInputs"></div>
+            </div>
+          </section>
+
+          <section class="section impact">
+            <div class="section-inner">
+              <div class="eyebrow">Leitura inicial</div>
+              <h2>A previsibilidade começa pelo fluxo líquido.</h2>
+              <div class="impact-lines" id="traditionalImpact"></div>
+              <p class="impact-note">A leitura considera aluguel mensal, vacância anual média, custos recorrentes, gestão imobiliária, manutenção e parcela pós-contemplação.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="section">
+          <div class="section-inner">
+            <div class="head">
+              <div class="eyebrow">Leitura patrimonial</div>
+              <h2>Indicadores da locação tradicional.</h2>
+              <p>A análise mostra renda líquida, parcela, capital aplicado, alavancagem e crédito líquido projetado para tomada de decisão patrimonial.</p>
+            </div>
+            <div class="metrics" id="traditionalDashboard"></div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-inner">
+            <div class="head">
+              <div class="eyebrow">Leitura de Cenários Patrion</div>
+              <h2>Cenários de locação tradicional.</h2>
+              <p>Uma boa decisão patrimonial precisa ser consistente em diferentes níveis de aluguel e vacância.</p>
+            </div>
+            <div class="scenario-list" id="traditionalScenarios"></div>
+          </div>
+        </section>
+
+        <section class="section chart">
+          <div class="section-inner chart-panel">
+            <div class="chart-top">
+              <div>
+                <div class="eyebrow">Patrimônio projetado ao longo do tempo</div>
+                <h2>Evolução patrimonial</h2>
+              </div>
+              <strong class="chart-total" id="traditionalChartTotal"></strong>
+            </div>
+            <div class="chart-legend" aria-label="Legenda do gráfico de locação tradicional">
+              <span class="legend-item"><i class="legend-line"></i><span id="traditionalBaseLegend">Estratégico: valorização de 10% a.a.</span></span>
+              <span class="legend-item"><i class="legend-line conservative"></i>Conservador: valorização de 5% a.a.</span>
+            </div>
+            <svg class="line-chart" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid meet" aria-label="Gráfico de evolução patrimonial da locação tradicional">
+              <g id="traditionalChartGrid"></g>
+              <g id="traditionalChartAxes"></g>
+              <polygon id="traditionalChartArea" fill="rgba(184,155,94,0.10)"></polygon>
+              <polyline id="traditionalChartLineConservative" fill="none" stroke="#7F7667" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <polyline id="traditionalChartLine" fill="none" stroke="#B89B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <g id="traditionalChartMarkers"></g>
+            </svg>
+            <div class="axis"><span>Ano 0</span><span id="traditionalLastYear"></span></div>
+            <p class="chart-caption">Construção baseada em renda recorrente, valorização e leitura de longo prazo.</p>
+          </div>
+        </section>
+      </div>
+
+      <div class="tab-panel" id="tab-carta">
+        <div class="two-col">
+          <section class="section">
+            <div class="section-inner">
+              <div class="head">
+                <div class="eyebrow">Premissas</div>
+                <h2>Venda de Carta Contemplada</h2>
+                <p>Avalie a realização de ganho pela venda da carta contemplada, considerando crédito corrigido, capital aplicado e eventual ágio ou deságio.</p>
+              </div>
+              <div class="inputs" id="cartaInputs"></div>
+            </div>
+          </section>
+
+          <section class="section impact">
+            <div class="section-inner">
+              <div class="eyebrow">Leitura inicial</div>
+              <h2>Realização sem aquisição direta do imóvel.</h2>
+              <div class="impact-lines" id="cartaImpact"></div>
+              <p class="impact-note">Esta estrutura simula a realização de ganho pela venda da carta contemplada, sem aquisição direta do imóvel.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="section">
+          <div class="section-inner">
+            <div class="head">
+              <div class="eyebrow">Leitura patrimonial</div>
+              <h2>Indicadores da carta contemplada.</h2>
+              <p>O dashboard separa crédito corrigido, capital aplicado, valor estimado de venda e lucro ou prejuízo líquido para uma decisão mais objetiva.</p>
+            </div>
+            <div class="metrics" id="cartaDashboard"></div>
+          </div>
+        </section>
+
+      </div>
+
+      <section class="section" id="comparisonSection">
+        <div class="section-inner">
+          <div class="head">
+            <div class="eyebrow">Comparativo estratégico</div>
+            <h2>Qual estratégia constrói mais patrimônio com inteligência?</h2>
+            <p>A comparação usa a mesma base de valor do imóvel, consórcio, lance e mês de contemplação para separar o que muda de fato: modelo de renda, custos, fluxo mensal e evolução patrimonial.</p>
+          </div>
+
+          <table class="comparison-table" aria-label="Comparativo entre Locação Tradicional e Short Stay Patrion">
+            <thead>
+              <tr>
+                <th>Indicador</th>
+                <th>Locação Tradicional</th>
+                <th>Short Stay Patrion</th>
+              </tr>
+            </thead>
+            <tbody id="comparisonRows"></tbody>
+          </table>
+
+          <div class="chart-top" style="margin-top:48px">
+            <div>
+              <div class="eyebrow">Evolução comparada</div>
+              <h2>Patrimônio projetado</h2>
+            </div>
+            <strong class="chart-total" id="comparisonTotal"></strong>
+          </div>
+          <div class="chart-legend" aria-label="Legenda do gráfico comparativo">
+            <span class="legend-item"><i class="legend-line conservative"></i>Tradicional</span>
+            <span class="legend-item"><i class="legend-line"></i>Patrion</span>
+          </div>
+          <svg class="line-chart" viewBox="0 0 720 320" preserveAspectRatio="xMidYMid meet" aria-label="Gráfico comparativo entre locação tradicional e Short Stay Patrion">
+            <g id="comparisonChartGrid"></g>
+            <g id="comparisonChartAxes"></g>
+            <polyline id="comparisonTraditionalLine" fill="none" stroke="#7F7667" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <polyline id="comparisonPatrionLine" fill="none" stroke="#B89B5E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            <g id="comparisonChartMarkers"></g>
+          </svg>
+          <div class="axis"><span>Ano 0</span><span>Ano 10</span></div>
+
+          <div class="decision-grid" id="decisionMatrix"></div>
+
+          <div class="investor-profile">
+            <div>
+              <h3>Perfil mais alinhado à locação tradicional</h3>
+              <p>Investidor que prioriza previsibilidade, baixa intensidade operacional e leitura de renda mais estável, aceitando menor potencial de expansão mensal.</p>
+            </div>
+            <div>
+              <h3>Perfil mais alinhado ao Short Stay Patrion</h3>
+              <p>Investidor que busca maior eficiência de renda, aceita gestão profissional ativa e deseja capturar melhor potencial de crescimento patrimonial.</p>
+            </div>
+          </div>
+
+          <p class="decision-final" id="comparisonDecision"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const carta=[{credito:260000,reduzida222:1040,cheia222:1625.62,reduzida202:1116.54,cheia202:1760.36,reduzida182:1210.14,cheia182:1924.73},{credito:280000,reduzida222:1120,cheia222:1750.67,reduzida202:1202.43,cheia202:1895.77,reduzida182:1303.23,cheia182:2072.78},{credito:300000,reduzida222:1200,cheia222:1875.72,reduzida202:1288.32,cheia202:2031.18,reduzida182:1396.32,cheia182:2220.84},{credito:320000,reduzida222:1280,cheia222:2000.77,reduzida202:1374.21,cheia202:2166.59,reduzida182:1489.41,cheia182:2368.9},{credito:340000,reduzida222:1360,cheia222:2125.82,reduzida202:1460.1,cheia202:2302,reduzida182:1582.5,cheia182:2516.95},{credito:360000,reduzida222:1440,cheia222:2250.86,reduzida202:1545.99,cheia202:2437.42,reduzida182:1675.58,cheia182:2665.01},{credito:380000,reduzida222:1520,cheia222:2375.91,reduzida202:1631.87,cheia202:2572.83,reduzida182:1768.67,cheia182:2813.06},{credito:400000,reduzida222:1600,cheia222:2500.96,reduzida202:1717.76,cheia202:2708.24,reduzida182:1861.76,cheia182:2961.12},{credito:420000,reduzida222:1680,cheia222:2626.01,reduzida202:1803.65,cheia202:2843.65,reduzida182:1954.85,cheia182:3109.18},{credito:440000,reduzida222:1760,cheia222:2751.06,reduzida202:1889.54,cheia202:2979.06,reduzida182:2047.94,cheia182:3257.23},{credito:460000,reduzida222:1840,cheia222:2876.1,reduzida202:1975.42,cheia202:3114.48,reduzida182:2141.02,cheia182:3405.29},{credito:480000,reduzida222:1920,cheia222:3001.15,reduzida202:2061.31,cheia202:3249.89,reduzida182:2234.11,cheia182:3553.34}];
+    const INCC_ANUAL = 0.06;
+    const creditoCorrigidoNoMes = (valorCarta, mes) => valorCarta * Math.pow(1 + INCC_ANUAL, Math.max(0, (Math.round(mes || 1) - 1)) / 12);
+    const scenarios=[
+      {nome:'Conservador',ocupacao:65,diariaPct:0.0085,objetivo:'Resiliência da operação em cenário mais cauteloso'},
+      {nome:'Base São Paulo',ocupacao:70,diariaPct:0.01,objetivo:'Leitura estratégica para ativos bem escolhidos em São Paulo'},
+      {nome:'Premium bem localizado',ocupacao:80,diariaPct:0.0115,objetivo:'Cenário de máxima eficiência patrimonial'}
+    ];
+    const traditionalScenarios=[
+      {nome:'Conservador',aluguelPct:0.0055,vacanciaAnual:12,objetivo:'Leitura cautelosa, com aluguel mais defensivo e vacância elevada.'},
+      {nome:'Base SP',aluguelPct:0.0065,vacanciaAnual:8,objetivo:'Premissa padrão para locação tradicional em São Paulo.'},
+      {nome:'Premium',aluguelPct:0.0075,vacanciaAnual:5,objetivo:'Ativo com melhor localização, liquidez e menor vacância.'}
+    ];
+    const state={valorCarta:300000,prazo:222,mesContemplacao:1,lanceDinheiro:0,percLanceEmbutido:0,valorImovel:300000,percentualDiaria:0.1,diaria:300,ocupacao:70,custosFixos:1500,gestao:25,manutencao:5,valorizacaoAnual:10,rendaAlvo:1000,horizonteAnos:10};
+    const traditionalState={valorCarta:300000,prazo:222,mesContemplacao:1,lanceDinheiro:0,percLanceEmbutido:0,valorImovel:300000,aluguelMensal:1800,vacanciaAnual:8,custosFixos:1500,gestao:10,manutencao:5,valorizacaoAnual:10,horizonteAnos:10};
+    const cartaSaleState={valorCarta:300000,prazo:222,mesContemplacao:1,percLanceEmbutido:0,lanceDinheiro:0,agioVenda:20,inccAnual:6};
+    const brl=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(v||0);
+    const brl2=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(v||0);
+    const cartaMoney=v=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2}).format(v||0);
+    const cartaPercent=v=>`${new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0}).format(v||0)}%`;
+    const cartaTone=v=>(v||0)>0?'gold':(v||0)<0?'negative':'neutral';
+    const cartaTextTone=v=>(v||0)>0?'gold-text':(v||0)<0?'negative-text':'neutral-text';
+    const brlShort=v=>{
+      const value=Math.abs(v||0);
+      if(value>=1000000) return `R$ ${(v/1000000).toFixed(1).replace('.',',')} mi`;
+      if(value>=1000) return `R$ ${Math.round(v/1000).toLocaleString('pt-BR')} mil`;
+      return brl(v);
+    };
+    const rate=v=>(v||0)>1?(v||0)/100:(v||0);
+    const pct=v=>`${(rate(v)*100).toFixed(1).replace('.',',')}%`;
+    const parseMoney=value=>{
+      const cleaned=String(value||'').replace(/[^\d,.-]/g,'').replace(/\./g,'').replace(',','.');
+      return Math.max(0,Math.round(Number(cleaned)||0));
+    };
+    const parcela=(credito,prazo,tipo)=>(carta.find(x=>x.credito===credito)||{})[`${tipo}${prazo}`]||0;
+    const custos=(receita,p)=>receita>0?p.custosFixos+receita*rate(p.gestao)+receita*rate(p.manutencao):0;
+    const syncDerived=()=>{
+      state.mesContemplacao=Math.max(1,Math.min(state.prazo,Math.round(state.mesContemplacao||1)));
+      state.lanceDinheiro=Math.max(0,Math.round(state.lanceDinheiro||0));
+      const creditoProjetado = creditoCorrigidoNoMes(state.valorCarta, state.mesContemplacao);
+      const lanceEmbutidoProjetado = creditoProjetado * rate(state.percLanceEmbutido);
+      state.valorImovel=Math.max(0,Math.round(creditoProjetado - lanceEmbutidoProjetado));
+      state.percentualDiaria=Math.max(0.1,Math.min(0.5,Math.round((state.percentualDiaria||0.1)*10)/10));
+      state.diaria=Math.round(state.valorImovel*(state.percentualDiaria/100));
+      state.custosFixos=Math.round(state.valorImovel*0.005);
+      state.ocupacao=Math.max(0,Math.min(100,Math.round(state.ocupacao||0)));
+      state.gestao=Math.max(0,Math.min(100,Math.round(state.gestao||0)));
+      state.manutencao=Math.max(0,Math.min(100,Math.round(state.manutencao||0)));
+      state.valorizacaoAnual=Math.max(0,Math.round(state.valorizacaoAnual||0));
+      state.rendaAlvo=Math.max(1000,Math.round((state.rendaAlvo||1000)/1000)*1000);
+    };
+
+    function calc(p){
+      const ocupacao=rate(p.ocupacao),valorizacao=rate(p.valorizacaoAnual);
+      const pr=parcela(p.valorCarta,p.prazo,'reduzida'),pc=parcela(p.valorCarta,p.prazo,'cheia'),hm=Math.max(12,p.horizonteAnos*12);
+      const totalMeses=Math.max(p.prazo,hm,p.mesContemplacao);
+      let prc=pr,pcc=pc,inv=0,dif=0,cont=null,mesContemplado=null,meses=[];
+      for(let m=1;m<=totalMeses;m++){
+        if(m>1&&(m-1)%12===0){prc*=1.06;pcc*=1.06}
+        const cred=creditoCorrigidoNoMes(p.valorCarta,m);
+        const emb=cred*rate(p.percLanceEmbutido);
+        const pre=m<p.mesContemplacao,saldo=Math.max(0,cred-emb-p.lanceDinheiro),prop=cred>0?saldo/cred:0;
+        if(m<=p.mesContemplacao){inv+=prc;dif+=pcc-prc}
+        const rest=Math.max(1,p.prazo-m),pos=m<p.prazo?pcc*prop+dif/rest:pcc*prop,parc=pre?prc:pos,rec=m<p.mesContemplacao?0:p.diaria*30*ocupacao,custo=custos(rec,p),liq=rec-custo,fluxo=liq-parc;
+        const imovel=pre?0:p.valorImovel*Math.pow(1+valorizacao,m/12),pat=imovel;
+        if(m===p.mesContemplacao){
+          cont={creditoCorrigido:cred,creditoLiquido:Math.max(0,cred-emb),saldoDevedor:saldo,valorInvestido:inv+p.lanceDinheiro,parcelaAte:prc,parcelaPos:pos};
+          mesContemplado={mes:m,ano:Math.ceil(m/12),receitaBruta:rec,custos:custo,rendaLiquidaImovel:liq,parcelaMes:parc,fluxoLivre:fluxo,caixaReinvestido:0,valorImovel:imovel,patrimonio:pat};
+        }
+        meses.push({mes:m,ano:Math.ceil(m/12),receitaBruta:rec,custos:custo,rendaLiquidaImovel:liq,parcelaMes:parc,fluxoLivre:fluxo,caixaReinvestido:0,valorImovel:imovel,patrimonio:pat});
+      }
+      const pos=mesContemplado?mesContemplado:meses.find(m=>m.mes===p.mesContemplacao)||meses[meses.length-1]||{},final=meses[Math.min(meses.length-1,hm-1)]||{},anual=Array.from({length:p.horizonteAnos},(_,i)=>meses[Math.min(meses.length-1,(i+1)*12-1)]);
+      return{pr,pc,cont,pos,final,anual,rendaTotal:(pos.rendaLiquidaImovel||0),alavancagem:cont&&cont.valorInvestido?cont.saldoDevedor/cont.valorInvestido:0};
+    }
+
+    function metric(label,value,copy,tone=''){
+      return `<div class="metric ${tone}"><div class="metric-label">${label}</div><div class="metric-value">${value}</div><div class="metric-copy">${copy}</div></div>`;
+    }
+
+    function renderInputs(){
+      const fields=[
+        ['valorCarta','Quanto você pretende adquirir','select',carta.map(x=>[x.credito,brl(x.credito)])],
+        ['prazo','Prazo da estrutura','select',[[222,'222 meses'],[202,'202 meses'],[182,'182 meses']]],
+        ['mesContemplacao','Quando espera contemplar','range',null,{min:1,max:state.prazo,step:1}],
+        ['percLanceEmbutido','Parte do lance embutida','select',[[0,'0%'],[.3,'30%'],[.5,'50%']]],
+        ['lanceDinheiro','Capital próprio no lance','money',null,{min:0,step:1000}],
+        ['valorImovel','Valor do ativo alvo','money',null,{min:0,step:1000,readonly:true}],
+        ['percentualDiaria','Porcentagem do valor médio da diária','select',[[0.1,'0,1%'],[0.2,'0,2%'],[0.3,'0,3%'],[0.4,'0,4%'],[0.5,'0,5%']]],
+        ['diaria','Valor médio por diária (Airbnb)','money',null,{min:0,step:1,readonly:true}],
+        ['ocupacao','Ocupação média esperada (%)','select',Array.from({length:51},(_,i)=>[50+i,`${50+i}%`])],
+        ['custosFixos','Condomínio, IPTU e contas','money',null,{min:0,step:1,readonly:true}],
+        ['gestao','Gestão profissional (%)','number',null,{min:0,max:100,step:1}],
+        ['manutencao','Reserva de manutenção (%)','number',null,{min:0,max:100,step:1}],
+        ['valorizacaoAnual','Valorização anual estimada (%)','number',null,{min:0,max:100,step:1}],
+        ['rendaAlvo','Renda passiva desejada','money',null,{min:1000,step:1000}],
+        ['horizonteAnos','Horizonte de análise','number',null,{min:1,step:1}]
+      ];
+      document.getElementById('inputs').innerHTML=fields.map(([id,label,type,opts,cfg={}])=>{
+        const attrs=(type==='number'||type==='range'||type==='money')
+          ? `${cfg.min!==undefined?` min="${cfg.min}"`:''}${cfg.max!==undefined?` max="${cfg.max}"`:''} step="${cfg.step||1}"${cfg.readonly?' readonly':''}`
+          : '';
+        if(type==='range') return `<label class="field"><span>${label}</span><input class="control" data-id="${id}" type="range"${attrs} value="${state[id]}"><div class="month-fine-control"><button class="month-step" type="button" data-month-step="-1" aria-label="Diminuir um mês">-</button><input class="month-input" id="mesContemplacaoValue" data-month-input="short" type="number" min="${cfg.min||1}" max="${cfg.max||state.prazo}" step="1" value="${state[id]}"><span class="month-suffix">meses</span><button class="month-step" type="button" data-month-step="1" aria-label="Aumentar um mês">+</button></div></label>`;
+        return `<label class="field"><span>${label}</span>${type==='select'?`<select class="control" data-id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${Number(state[id])===Number(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<input class="control" data-id="${id}" data-type="${type}" type="${type==='money'?'text':'number'}"${type==='money'?' inputmode="decimal"':''}${attrs} value="${type==='money'?brl2(state[id]):state[id]}">`}</label>`;
+      }).join('');
+      document.querySelectorAll('[data-id]').forEach(el=>{
+        const handleChange=e=>{
+        const id=e.target.dataset.id;
+        state[id]=e.target.dataset.type==='money'?parseMoney(e.target.value):Number(e.target.value)||0;
+        syncDerived();
+        updateInputValues();
+        render();
+        };
+        el.oninput=handleChange;
+        el.onchange=handleChange;
+        if(el.dataset.type==='money')el.onblur=()=>updateInputValues();
+      });
+      document.querySelectorAll('[data-month-step]').forEach(button=>{
+        button.onclick=()=>{
+          state.mesContemplacao+=Number(button.dataset.monthStep)||0;
+          syncDerived();
+          updateInputValues();
+          render();
+        };
+      });
+      const monthInput=document.querySelector('[data-month-input="short"]');
+      if(monthInput){
+        const handleMonthInput=()=>{
+          state.mesContemplacao=Math.round(Number(monthInput.value)||1);
+          syncDerived();
+          updateInputValues();
+          render();
+        };
+        monthInput.oninput=handleMonthInput;
+        monthInput.onchange=handleMonthInput;
+      }
+      updateInputValues();
+    }
+
+    function updateInputValues(){
+      document.querySelectorAll('[data-id]').forEach(el=>{
+        const id=el.dataset.id;
+        if(id==='mesContemplacao') el.max=state.prazo;
+        if(['valorImovel','diaria','custosFixos','mesContemplacao','ocupacao','gestao','manutencao','valorizacaoAnual','rendaAlvo','lanceDinheiro','percentualDiaria'].includes(id)) {
+          if(el.dataset.type==='money'&&document.activeElement===el&&!el.readOnly)return;
+          el.value=el.dataset.type==='money'?brl2(state[id]):state[id];
+        }
+      });
+      const mesLabel=document.getElementById('mesContemplacaoValue');
+      if(mesLabel){mesLabel.max=state.prazo;mesLabel.value=state.mesContemplacao;}
+    }
+
+    function render(){
+      syncDerived();
+      updateInputValues();
+      const r=calc(state);
+      const pos=r.pos,fluxoOk=(pos.fluxoLivre||0)>=0,fluxoAbs=Math.abs(pos.fluxoLivre||0);
+      document.getElementById('impact').innerHTML=`
+        <div>Este ativo pode gerar aproximadamente <strong>${brl2(pos.rendaLiquidaImovel)}</strong> por mês, já considerando custos reais.</div>
+        <div>Após a contemplação, o fluxo tende a ficar <strong>${fluxoOk?'positivo':'negativo'} em ${brl2(fluxoAbs)}</strong> mensais.</div>
+        <div>Isso significa que o ativo <strong>${fluxoOk?'se paga sozinho':'exige complemento'}</strong>.</div>
+        <div>Isso significa que o próprio ativo é capaz de sustentar a operação.</div>
+      `;
+      document.getElementById('dashboard').innerHTML=
+        metric('Renda líquida do ativo',brl2(pos.rendaLiquidaImovel),'Valor já descontando ocupação, taxas, gestão, manutenção e custos operacionais.',pos.rendaLiquidaImovel>=0?'positive':'negative')+
+        metric('Fluxo livre mensal',brl2(pos.fluxoLivre),'Resultado mensal depois de confrontar renda e parcela pós-contemplação.',fluxoOk?'positive':'negative')+
+        metric('Parcela antes da contemplação',brl2(r.cont?.parcelaAte),'Valor da parcela reduzida projetada até o mês de contemplação informado.')+
+        metric('Crédito líquido projetado',brl(r.cont?.creditoLiquido),'Carta corrigida pelo INCC de 6% a.a., líquida do lance embutido.','feature')+
+        metric('Parcela pós-contemplação',brl2(r.cont?.parcelaPos),'Parcela ajustada por saldo proporcional, lance embutido e diferença acumulada.')+
+        metric('Capital até contemplação',brl(r.cont?.valorInvestido),'Soma das parcelas pagas até o mês escolhido mais eventual lance em dinheiro.')+
+        metric('Alavancagem patrimonial',`${(r.alavancagem||0).toFixed(1).replace('.',',')}x`,'Relação entre crédito líquido controlado e capital investido até a contemplação.');
+
+      const chartYears=Math.max(10,state.horizonteAnos);
+      const baseRate=rate(state.valorizacaoAnual);
+      const baseChart=calc({...state,horizonteAnos:chartYears,valorizacaoAnual:state.valorizacaoAnual});
+      const conservativeChart=calc({...state,horizonteAnos:chartYears,valorizacaoAnual:5});
+      const baseLegend=document.getElementById('baseLegend');
+      if(baseLegend) baseLegend.textContent=`Estratégico: valorização de ${(baseRate*100).toFixed(0)}% a.a.`;
+      const baseSeries=[{ano:0,patrimonio:0},...baseChart.anual.map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const conservativeSeries=[{ano:0,patrimonio:0},...conservativeChart.anual.map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const allValues=[...baseSeries,...conservativeSeries].map(x=>x.patrimonio);
+      const max=Math.max(...allValues,1),niceMax=Math.ceil(max/100000)*100000||max,min=0,range=Math.max(1,niceMax-min);
+      const bounds={left:86,right:34,top:30,bottom:52};
+      const width=720,height=320;
+      const plotW=width-bounds.left-bounds.right,plotH=height-bounds.top-bounds.bottom;
+      const xPos=ano=>bounds.left+(ano/chartYears)*plotW;
+      const yPos=value=>bounds.top+plotH-((value-min)/range)*plotH;
+      const toCoords=series=>series.map(p=>`${xPos(p.ano)},${yPos(p.patrimonio)}`).join(' ');
+      const baseCoords=toCoords(baseSeries),conservativeCoords=toCoords(conservativeSeries);
+      const xTicks=[...new Set([0,5,10,chartYears])].filter(v=>v<=chartYears).sort((a,b)=>a-b);
+      const yTicks=Array.from({length:5},(_,i)=>niceMax*i/4);
+      document.getElementById('chartGrid').innerHTML=[
+        ...yTicks.map(v=>`<line class="chart-grid" x1="${bounds.left}" y1="${yPos(v)}" x2="${width-bounds.right}" y2="${yPos(v)}"></line>`),
+        ...xTicks.map(v=>`<line class="chart-grid" x1="${xPos(v)}" y1="${bounds.top}" x2="${xPos(v)}" y2="${bounds.top+plotH}"></line>`)
+      ].join('');
+      document.getElementById('chartAxes').innerHTML=[
+        `<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top}" x2="${bounds.left}" y2="${bounds.top+plotH}"></line>`,
+        `<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top+plotH}" x2="${width-bounds.right}" y2="${bounds.top+plotH}"></line>`,
+        ...yTicks.map(v=>`<text class="chart-axis-label" x="${bounds.left-2}" y="${yPos(v)+1}" text-anchor="end">${brlShort(v)}</text>`),
+        ...xTicks.map(v=>`<text class="chart-axis-label" x="${xPos(v)}" y="${bounds.top+plotH+7}" text-anchor="middle">${v}a</text>`)
+      ].join('');
+      document.getElementById('chartLine').setAttribute('points',baseCoords);
+      document.getElementById('chartLineConservative').setAttribute('points',conservativeCoords);
+      document.getElementById('chartArea').setAttribute('points',`${bounds.left},${bounds.top+plotH} ${baseCoords} ${width-bounds.right},${bounds.top+plotH}`);
+      const markerYears=[5,10].filter(year=>year<=chartYears);
+      document.getElementById('chartMarkers').innerHTML=markerYears.map(year=>{
+        const baseValue=baseSeries.find(p=>p.ano===year)?.patrimonio||0;
+        const conservativeValue=conservativeSeries.find(p=>p.ano===year)?.patrimonio||0;
+        const x=xPos(year),baseY=yPos(baseValue),consY=yPos(conservativeValue);
+        const labelAnchor=x>560?'end':'middle';
+        return `
+          <circle class="chart-marker-base" cx="${x}" cy="${baseY}" r="4.2"></circle>
+          <text class="chart-point-label" x="${x}" y="${Math.max(16,baseY-13)}" text-anchor="${labelAnchor}">${year} anos estrat.: ${brlShort(baseValue)}</text>
+          <circle class="chart-marker-conservative" cx="${x}" cy="${consY}" r="3.8"></circle>
+          <text class="chart-point-label" x="${x}" y="${Math.min(304,consY+18)}" text-anchor="${labelAnchor}">${year} anos cons.: ${brlShort(conservativeValue)}</text>
+        `;
+      }).join('');
+      document.getElementById('chartTotal').textContent=`Estratégico em ${chartYears} anos: ${brl(baseChart.final.patrimonio)}`;
+      document.getElementById('lastYear').textContent=`Ano ${chartYears}`;
+
+      const sc=scenarios.map(s=>{
+        const diaria=Math.round(state.diaria*(s.diariaPct/0.01));
+        const rr=calc({...state,ocupacao:s.ocupacao,diaria});
+        const p=rr.pos;
+        return{nome:s.nome,objetivo:s.objetivo,diaria,ocupacao:s.ocupacao,fluxo:p.fluxoLivre||0};
+      });
+      const mx=Math.max(...sc.map(x=>Math.abs(x.fluxo)),1);
+      document.getElementById('scenarios').innerHTML=sc.map(s=>`<div class="scenario"><div><strong>${s.nome}</strong><span>Ocupação: ${(rate(s.ocupacao)*100).toFixed(0)}% · Diária: ${brl(s.diaria)}<br>${s.objetivo}</span></div><div class="bar-wrap"><div class="bar ${s.fluxo>=0?'pos':'neg'}" style="width:${Math.max(8,Math.abs(s.fluxo)/mx*100)}%"></div></div><strong class="${s.fluxo>=0?'positive-text':'negative-text'}">fluxo líquido após custos e parcela · ${brl2(s.fluxo)}/mês</strong></div>`).join('');
+      renderComparison();
+    }
+
+    const syncTraditionalDerived=()=>{
+      traditionalState.mesContemplacao=Math.max(1,Math.min(traditionalState.prazo,Math.round(traditionalState.mesContemplacao||1)));
+      traditionalState.lanceDinheiro=Math.max(0,Math.round(traditionalState.lanceDinheiro||0));
+      const creditoProjetado=creditoCorrigidoNoMes(traditionalState.valorCarta,traditionalState.mesContemplacao);
+      const lanceEmbutidoProjetado=creditoProjetado*rate(traditionalState.percLanceEmbutido);
+      traditionalState.valorImovel=Math.max(0,Math.round(creditoProjetado-lanceEmbutidoProjetado));
+      traditionalState.aluguelMensal=Math.round(traditionalState.valorImovel*0.0065);
+      traditionalState.custosFixos=Math.round(traditionalState.valorImovel*0.005);
+      traditionalState.vacanciaAnual=Math.max(5,Math.min(12,Math.round(traditionalState.vacanciaAnual||8)));
+      traditionalState.gestao=10;
+      traditionalState.manutencao=5;
+      traditionalState.valorizacaoAnual=Math.max(0,Math.round(traditionalState.valorizacaoAnual||0));
+    };
+
+    function calcTraditional(p){
+      const vacancia=rate(p.vacanciaAnual),valorizacao=rate(p.valorizacaoAnual);
+      const pr=parcela(p.valorCarta,p.prazo,'reduzida'),pc=parcela(p.valorCarta,p.prazo,'cheia'),hm=Math.max(12,p.horizonteAnos*12);
+      const totalMeses=Math.max(p.prazo,hm,p.mesContemplacao);
+      let prc=pr,pcc=pc,inv=0,dif=0,cont=null,mesContemplado=null,meses=[];
+      for(let m=1;m<=totalMeses;m++){
+        if(m>1&&(m-1)%12===0){prc*=1.06;pcc*=1.06}
+        const cred=creditoCorrigidoNoMes(p.valorCarta,m);
+        const emb=cred*rate(p.percLanceEmbutido);
+        const pre=m<p.mesContemplacao,saldo=Math.max(0,cred-emb-p.lanceDinheiro),prop=cred>0?saldo/cred:0;
+        if(m<=p.mesContemplacao){inv+=prc;dif+=pcc-prc}
+        const rest=Math.max(1,p.prazo-m),pos=m<p.prazo?pcc*prop+dif/rest:pcc*prop,parc=pre?prc:pos;
+        const receitaAjustada=pre?0:p.aluguelMensal*(1-vacancia);
+        const custo=pre?0:p.custosFixos+p.aluguelMensal*rate(p.gestao)+p.aluguelMensal*rate(p.manutencao);
+        const liq=receitaAjustada-custo,fluxo=liq-parc;
+        const imovel=pre?0:p.valorImovel*Math.pow(1+valorizacao,m/12),pat=imovel;
+        if(m===p.mesContemplacao){
+          cont={creditoCorrigido:cred,creditoLiquido:Math.max(0,cred-emb),saldoDevedor:saldo,valorInvestido:inv+p.lanceDinheiro,parcelaAte:prc,parcelaPos:pos};
+          mesContemplado={mes:m,ano:Math.ceil(m/12),receitaBruta:p.aluguelMensal,receitaAjustada,custos:custo,rendaLiquidaImovel:liq,parcelaMes:parc,fluxoLivre:fluxo,valorImovel:imovel,patrimonio:pat};
+        }
+        meses.push({mes:m,ano:Math.ceil(m/12),receitaBruta:p.aluguelMensal,receitaAjustada,custos:custo,rendaLiquidaImovel:liq,parcelaMes:parc,fluxoLivre:fluxo,valorImovel:imovel,patrimonio:pat});
+      }
+      const pos=mesContemplado?mesContemplado:meses.find(m=>m.mes===p.mesContemplacao)||meses[meses.length-1]||{},final=meses[Math.min(meses.length-1,hm-1)]||{},anual=Array.from({length:p.horizonteAnos},(_,i)=>meses[Math.min(meses.length-1,(i+1)*12-1)]);
+      return{pr,pc,cont,pos,final,anual,rendaTotal:(pos.rendaLiquidaImovel||0),alavancagem:cont&&cont.valorInvestido?cont.saldoDevedor/cont.valorInvestido:0};
+    }
+
+    function renderTraditionalInputs(){
+      const fields=[
+        ['valorCarta','Quanto você pretende adquirir','select',carta.map(x=>[x.credito,brl(x.credito)])],
+        ['prazo','Prazo da estrutura','select',[[222,'222 meses'],[202,'202 meses'],[182,'182 meses']]],
+        ['mesContemplacao','Quando espera contemplar','range',null,{min:1,max:traditionalState.prazo,step:1}],
+        ['percLanceEmbutido','Parte do lance embutida','select',[[0,'0%'],[.3,'30%'],[.5,'50%']]],
+        ['lanceDinheiro','Capital próprio no lance','number',null,{min:0,step:1000}],
+        ['valorImovel','Valor do ativo alvo','number',null,{min:0,step:1000,readonly:true}],
+        ['aluguelMensal','Aluguel mensal esperado','number',null,{min:0,step:1,readonly:true}],
+        ['vacanciaAnual','Vacância anual (%)','number',null,{min:5,max:12,step:1}],
+        ['custosFixos','Condomínio, IPTU e contas','number',null,{min:0,step:1,readonly:true}],
+        ['gestao','Gestão imobiliária (%)','number',null,{min:0,max:100,step:1,readonly:true}],
+        ['manutencao','Reserva de manutenção (%)','number',null,{min:0,max:100,step:1,readonly:true}],
+        ['valorizacaoAnual','Valorização anual estimada (%)','number',null,{min:0,max:100,step:1}],
+        ['horizonteAnos','Horizonte de análise','number',null,{min:1,step:1}]
+      ];
+      document.getElementById('traditionalInputs').innerHTML=fields.map(([id,label,type,opts,cfg={}])=>{
+        const attrs=(type==='number'||type==='range')?`${cfg.min!==undefined?` min="${cfg.min}"`:''}${cfg.max!==undefined?` max="${cfg.max}"`:''} step="${cfg.step||1}"${cfg.readonly?' readonly':''}`:'';
+        if(type==='range') return `<label class="field"><span>${label}</span><input class="control" data-traditional-id="${id}" type="range"${attrs} value="${traditionalState[id]}"><small id="traditionalMesContemplacaoValue">${traditionalState[id]} meses</small></label>`;
+        return `<label class="field"><span>${label}</span>${type==='select'?`<select class="control" data-traditional-id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${traditionalState[id]==v?'selected':''}>${t}</option>`).join('')}</select>`:`<input class="control" data-traditional-id="${id}" type="number"${attrs} value="${traditionalState[id]}">`}</label>`;
+      }).join('');
+      document.querySelectorAll('[data-traditional-id]').forEach(el=>{
+        const handleChange=e=>{
+          const id=e.target.dataset.traditionalId;
+          traditionalState[id]=Number(e.target.value)||0;
+          syncTraditionalDerived();
+          updateTraditionalInputValues();
+          renderTraditional();
+        };
+        el.oninput=handleChange;
+        el.onchange=handleChange;
+      });
+      updateTraditionalInputValues();
+    }
+
+    function updateTraditionalInputValues(){
+      document.querySelectorAll('[data-traditional-id]').forEach(el=>{
+        const id=el.dataset.traditionalId;
+        if(id==='mesContemplacao') el.max=traditionalState.prazo;
+        if(['valorImovel','aluguelMensal','custosFixos','mesContemplacao','vacanciaAnual','gestao','manutencao','valorizacaoAnual','lanceDinheiro'].includes(id)) el.value=traditionalState[id];
+      });
+      const mesLabel=document.getElementById('traditionalMesContemplacaoValue');
+      if(mesLabel) mesLabel.textContent=`${traditionalState.mesContemplacao} meses`;
+    }
+
+    function renderTraditionalChart(result){
+      const chartYears=Math.max(10,traditionalState.horizonteAnos);
+      const strategicRate=rate(traditionalState.valorizacaoAnual);
+      const strategic=calcTraditional({...traditionalState,horizonteAnos:chartYears,valorizacaoAnual:traditionalState.valorizacaoAnual});
+      const conservative=calcTraditional({...traditionalState,horizonteAnos:chartYears,valorizacaoAnual:5});
+      document.getElementById('traditionalBaseLegend').textContent=`Estratégico: valorização de ${(strategicRate*100).toFixed(0)}% a.a.`;
+      const baseSeries=[{ano:0,patrimonio:0},...strategic.anual.map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const conservativeSeries=[{ano:0,patrimonio:0},...conservative.anual.map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const allValues=[...baseSeries,...conservativeSeries].map(x=>x.patrimonio);
+      const max=Math.max(...allValues,1),niceMax=Math.ceil(max/100000)*100000||max,min=0,range=Math.max(1,niceMax-min);
+      const bounds={left:86,right:34,top:30,bottom:52},width=720,height=320,plotW=width-bounds.left-bounds.right,plotH=height-bounds.top-bounds.bottom;
+      const xPos=ano=>bounds.left+(ano/chartYears)*plotW,yPos=value=>bounds.top+plotH-((value-min)/range)*plotH,toCoords=series=>series.map(p=>`${xPos(p.ano)},${yPos(p.patrimonio)}`).join(' ');
+      const baseCoords=toCoords(baseSeries),conservativeCoords=toCoords(conservativeSeries),xTicks=[...new Set([0,5,10,chartYears])].filter(v=>v<=chartYears).sort((a,b)=>a-b),yTicks=Array.from({length:5},(_,i)=>niceMax*i/4);
+      document.getElementById('traditionalChartGrid').innerHTML=[...yTicks.map(v=>`<line class="chart-grid" x1="${bounds.left}" y1="${yPos(v)}" x2="${width-bounds.right}" y2="${yPos(v)}"></line>`),...xTicks.map(v=>`<line class="chart-grid" x1="${xPos(v)}" y1="${bounds.top}" x2="${xPos(v)}" y2="${bounds.top+plotH}"></line>`)].join('');
+      document.getElementById('traditionalChartAxes').innerHTML=[`<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top}" x2="${bounds.left}" y2="${bounds.top+plotH}"></line>`,`<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top+plotH}" x2="${width-bounds.right}" y2="${bounds.top+plotH}"></line>`,...yTicks.map(v=>`<text class="chart-axis-label" x="${bounds.left-2}" y="${yPos(v)+1}" text-anchor="end">${brlShort(v)}</text>`),...xTicks.map(v=>`<text class="chart-axis-label" x="${xPos(v)}" y="${bounds.top+plotH+7}" text-anchor="middle">${v}a</text>`)].join('');
+      document.getElementById('traditionalChartLine').setAttribute('points',baseCoords);
+      document.getElementById('traditionalChartLineConservative').setAttribute('points',conservativeCoords);
+      document.getElementById('traditionalChartArea').setAttribute('points',`${bounds.left},${bounds.top+plotH} ${baseCoords} ${width-bounds.right},${bounds.top+plotH}`);
+      document.getElementById('traditionalChartMarkers').innerHTML=[5,10].filter(year=>year<=chartYears).map(year=>{
+        const baseValue=baseSeries.find(p=>p.ano===year)?.patrimonio||0,conservativeValue=conservativeSeries.find(p=>p.ano===year)?.patrimonio||0,x=xPos(year),baseY=yPos(baseValue),consY=yPos(conservativeValue),labelAnchor=x>560?'end':'middle';
+        return `<circle class="chart-marker-base" cx="${x}" cy="${baseY}" r="4.2"></circle><text class="chart-point-label" x="${x}" y="${Math.max(16,baseY-13)}" text-anchor="${labelAnchor}">${year} anos estrat.: ${brlShort(baseValue)}</text><circle class="chart-marker-conservative" cx="${x}" cy="${consY}" r="3.8"></circle><text class="chart-point-label" x="${x}" y="${Math.min(304,consY+18)}" text-anchor="${labelAnchor}">${year} anos cons.: ${brlShort(conservativeValue)}</text>`;
+      }).join('');
+      document.getElementById('traditionalChartTotal').textContent=`Estratégico em ${chartYears} anos: ${brl(strategic.final.patrimonio)}`;
+      document.getElementById('traditionalLastYear').textContent=`Ano ${chartYears}`;
+    }
+
+    function renderTraditionalScenarios(){
+      const sc=traditionalScenarios.map(s=>{
+        const aluguelMensal=Math.round(traditionalState.valorImovel*s.aluguelPct);
+        const rr=calcTraditional({...traditionalState,aluguelMensal,vacanciaAnual:s.vacanciaAnual});
+        const p=rr.pos;
+        return{nome:s.nome,objetivo:s.objetivo,aluguelMensal,vacanciaAnual:s.vacanciaAnual,fluxo:p.fluxoLivre||0};
+      });
+      const mx=Math.max(...sc.map(x=>Math.abs(x.fluxo)),1);
+      document.getElementById('traditionalScenarios').innerHTML=sc.map(s=>`<div class="scenario"><div><strong>${s.nome}</strong><span>Aluguel ${brl(s.aluguelMensal)} | vacância ${pct(s.vacanciaAnual)}<br>${s.objetivo}</span></div><div class="bar-wrap"><div class="bar ${s.fluxo>=0?'pos':'neg'}" style="width:${Math.max(8,Math.abs(s.fluxo)/mx*100)}%"></div></div><strong class="${s.fluxo>=0?'positive-text':'negative-text'}">${s.fluxo>=0?'positivo':'exige complemento'} · ${brl2(s.fluxo)}</strong></div>`).join('');
+    }
+
+    function comparisonBase(){
+      const source=state;
+      return{
+        valorCarta:source.valorCarta,
+        prazo:source.prazo,
+        mesContemplacao:source.mesContemplacao,
+        lanceDinheiro:source.lanceDinheiro,
+        percLanceEmbutido:source.percLanceEmbutido,
+        percentualDiaria:source.percentualDiaria,
+        valorizacaoAnual:source.valorizacaoAnual||10,
+        horizonteAnos:10
+      };
+    }
+
+    function shortParamsForComparison(base){
+      const p={...state,...base,horizonteAnos:10};
+      const creditoProjetado=creditoCorrigidoNoMes(p.valorCarta,p.mesContemplacao);
+      const lanceEmbutidoProjetado=creditoProjetado*rate(p.percLanceEmbutido);
+      p.valorImovel=Math.max(0,Math.round(creditoProjetado-lanceEmbutidoProjetado));
+      p.percentualDiaria=Math.max(0.1,Math.min(0.5,Math.round((p.percentualDiaria||0.1)*10)/10));
+      p.diaria=Math.round(p.valorImovel*(p.percentualDiaria/100));
+      p.custosFixos=Math.round(p.valorImovel*0.005);
+      return p;
+    }
+
+    function traditionalParamsForComparison(base){
+      const p={...traditionalState,...base,horizonteAnos:10};
+      const creditoProjetado=creditoCorrigidoNoMes(p.valorCarta,p.mesContemplacao);
+      const lanceEmbutidoProjetado=creditoProjetado*rate(p.percLanceEmbutido);
+      p.valorImovel=Math.max(0,Math.round(creditoProjetado-lanceEmbutidoProjetado));
+      p.aluguelMensal=Math.round(p.valorImovel*0.0065);
+      p.custosFixos=Math.round(p.valorImovel*0.005);
+      p.vacanciaAnual=Math.max(5,Math.min(12,Math.round(p.vacanciaAnual||8)));
+      p.gestao=10;
+      p.manutencao=5;
+      return p;
+    }
+
+    function renderComparisonChart(shortResult,traditionalResult){
+      const chartYears=10;
+      const shortSeries=[{ano:0,patrimonio:0},...shortResult.anual.slice(0,10).map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const traditionalSeries=[{ano:0,patrimonio:0},...traditionalResult.anual.slice(0,10).map((x,i)=>({ano:i+1,patrimonio:x.patrimonio||0}))];
+      const allValues=[...shortSeries,...traditionalSeries].map(x=>x.patrimonio);
+      const max=Math.max(...allValues,1),niceMax=Math.ceil(max/100000)*100000||max,min=0,range=Math.max(1,niceMax-min);
+      const bounds={left:86,right:34,top:30,bottom:52},width=720,height=320,plotW=width-bounds.left-bounds.right,plotH=height-bounds.top-bounds.bottom;
+      const xPos=ano=>bounds.left+(ano/chartYears)*plotW,yPos=value=>bounds.top+plotH-((value-min)/range)*plotH,toCoords=series=>series.map(p=>`${xPos(p.ano)},${yPos(p.patrimonio)}`).join(' ');
+      const xTicks=[0,5,10],yTicks=Array.from({length:5},(_,i)=>niceMax*i/4);
+      document.getElementById('comparisonChartGrid').innerHTML=[...yTicks.map(v=>`<line class="chart-grid" x1="${bounds.left}" y1="${yPos(v)}" x2="${width-bounds.right}" y2="${yPos(v)}"></line>`),...xTicks.map(v=>`<line class="chart-grid" x1="${xPos(v)}" y1="${bounds.top}" x2="${xPos(v)}" y2="${bounds.top+plotH}"></line>`)].join('');
+      document.getElementById('comparisonChartAxes').innerHTML=[`<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top}" x2="${bounds.left}" y2="${bounds.top+plotH}"></line>`,`<line class="chart-axis-line" x1="${bounds.left}" y1="${bounds.top+plotH}" x2="${width-bounds.right}" y2="${bounds.top+plotH}"></line>`,...yTicks.map(v=>`<text class="chart-axis-label" x="${bounds.left-2}" y="${yPos(v)+1}" text-anchor="end">${brlShort(v)}</text>`),...xTicks.map(v=>`<text class="chart-axis-label" x="${xPos(v)}" y="${bounds.top+plotH+7}" text-anchor="middle">${v}a</text>`)].join('');
+      document.getElementById('comparisonTraditionalLine').setAttribute('points',toCoords(traditionalSeries));
+      document.getElementById('comparisonPatrionLine').setAttribute('points',toCoords(shortSeries));
+      document.getElementById('comparisonChartMarkers').innerHTML=[5,10].map(year=>{
+        const shortValue=shortSeries.find(p=>p.ano===year)?.patrimonio||0,traditionalValue=traditionalSeries.find(p=>p.ano===year)?.patrimonio||0,x=xPos(year),shortY=yPos(shortValue),traditionalY=yPos(traditionalValue),anchor=x>560?'end':'middle';
+        return `<circle class="chart-marker-conservative" cx="${x}" cy="${traditionalY}" r="3.8"></circle><text class="chart-point-label" x="${x}" y="${Math.min(304,traditionalY+18)}" text-anchor="${anchor}">Trad. ${year}a: ${brlShort(traditionalValue)}</text><circle class="chart-marker-base" cx="${x}" cy="${shortY}" r="4.2"></circle><text class="chart-point-label" x="${x}" y="${Math.max(16,shortY-13)}" text-anchor="${anchor}">Patrion ${year}a: ${brlShort(shortValue)}</text>`;
+      }).join('');
+      const shortTen=shortSeries.find(p=>p.ano===10)?.patrimonio||0,traditionalTen=traditionalSeries.find(p=>p.ano===10)?.patrimonio||0;
+      document.getElementById('comparisonTotal').textContent=`Diferença em 10 anos: ${brl(shortTen-traditionalTen)}`;
+    }
+
+    function renderComparison(){
+      const section=document.getElementById('comparisonSection');
+      if(!section)return;
+      const base=comparisonBase();
+      const shortParams=shortParamsForComparison(base),traditionalParams=traditionalParamsForComparison(base);
+      const shortResult=calc(shortParams),traditionalResult=calcTraditional(traditionalParams);
+      const shortPos=shortResult.pos,traditionalPos=traditionalResult.pos;
+      const short5=shortResult.anual[4]?.patrimonio||0,short10=shortResult.anual[9]?.patrimonio||0;
+      const traditional5=traditionalResult.anual[4]?.patrimonio||0,traditional10=traditionalResult.anual[9]?.patrimonio||0;
+      const rows=[
+        ['Receita mensal',traditionalPos.receitaAjustada||0,shortPos.receitaBruta||0],
+        ['Custos',traditionalPos.custos||0,shortPos.custos||0],
+        ['Renda líquida',traditionalPos.rendaLiquidaImovel||0,shortPos.rendaLiquidaImovel||0],
+        ['Fluxo mensal',traditionalPos.fluxoLivre||0,shortPos.fluxoLivre||0],
+        ['Patrimônio em 5 anos',traditional5,short5],
+        ['Patrimônio em 10 anos',traditional10,short10]
+      ];
+      document.getElementById('comparisonRows').innerHTML=rows.map(([label,traditionalValue,shortValue])=>`<tr><th>${label}</th><td>${brl2(traditionalValue)}</td><td>${brl2(shortValue)}</td></tr>`).join('');
+      document.getElementById('decisionMatrix').innerHTML=[
+        ['Renda',shortPos.rendaLiquidaImovel>=traditionalPos.rendaLiquidaImovel?'Short Stay Patrion tende a capturar maior renda líquida mensal.':'Locação tradicional apresenta renda líquida mais favorável nesta simulação.'],
+        ['Previsibilidade','Locação tradicional privilegia estabilidade contratual; Short Stay depende mais da qualidade da operação.'],
+        ['Liquidez','Ambas dependem do ativo, mas imóveis com boa vocação para curta temporada tendem a exigir seleção mais criteriosa.'],
+        ['Gestão','Tradicional é mais simples; Patrion exige gestão profissional para preservar margem e experiência.'],
+        ['Crescimento patrimonial',short10>=traditional10?'Patrion mostra maior patrimônio projetado na base comparada.':'Tradicional preserva maior patrimônio projetado nesta base.']
+      ].map(([title,text])=>`<div class="decision-item"><strong>${title}</strong><span>${text}</span></div>`).join('');
+      document.getElementById('comparisonDecision').innerHTML='A locação tradicional preserva capital.<br><br>O Short Stay Patrion transforma renda em patrimônio.<br><br>A decisão não é sobre o ativo.<br><br>É sobre a velocidade com que você quer crescer.';
+      renderComparisonChart(shortResult,traditionalResult);
+    }
+
+    function renderTraditional(){
+      syncTraditionalDerived();
+      updateTraditionalInputValues();
+      const r=calcTraditional(traditionalState),pos=r.pos,fluxoOk=(pos.fluxoLivre||0)>=0,fluxoAbs=Math.abs(pos.fluxoLivre||0);
+      document.getElementById('traditionalImpact').innerHTML=`<div>Este imóvel pode gerar aproximadamente <strong>${brl2(pos.rendaLiquidaImovel)}</strong> por mês em renda líquida tradicional.</div><div>Após a contemplação, o fluxo tende a ficar <strong>${fluxoOk?'positivo':'negativo'} em ${brl2(fluxoAbs)}</strong> mensais.</div><div>Isso significa que a locação <strong>${fluxoOk?'sustenta a parcela':'exige complemento'}</strong>.</div>`;
+      document.getElementById('traditionalDashboard').innerHTML=
+        metric('Aluguel mensal estimado',brl2(traditionalState.aluguelMensal),'Premissa inicial de 0,65% do valor do ativo alvo.')+
+        metric('Renda líquida tradicional',brl2(pos.rendaLiquidaImovel),'Aluguel ajustado pela vacância, líquido de custos recorrentes.',pos.rendaLiquidaImovel>=0?'positive':'negative')+
+        metric('Parcela antes da contemplação',brl2(r.cont?.parcelaAte),'Valor da parcela reduzida projetada até a contemplação.')+
+        metric('Parcela pós-contemplação',brl2(r.cont?.parcelaPos),'Parcela ajustada pelo saldo devedor após lance e capital próprio.')+
+        metric('Fluxo livre mensal',brl2(pos.fluxoLivre),'Renda líquida tradicional menos parcela pós-contemplação.',fluxoOk?'positive':'negative')+
+        metric('Crédito líquido projetado',brl(r.cont?.creditoLiquido),'Crédito corrigido pelo INCC de 6% a.a., líquido do lance embutido e capital próprio.','feature')+
+        metric('Capital até contemplação',brl(r.cont?.valorInvestido),'Parcelas pagas até o mês escolhido mais capital próprio no lance.')+
+        metric('Alavancagem patrimonial',`${(r.alavancagem||0).toFixed(1).replace('.',',')}x`,'Relação entre crédito líquido controlado e capital investido até a contemplação.');
+      renderTraditionalScenarios();
+      renderTraditionalChart(r);
+      renderComparison();
+    }
+
+    const syncCartaSaleDerived=()=>{
+      cartaSaleState.mesContemplacao=Math.max(1,Math.min(cartaSaleState.prazo,Math.round(cartaSaleState.mesContemplacao||1)));
+      cartaSaleState.lanceDinheiro=Math.max(0,Math.round(cartaSaleState.lanceDinheiro||0));
+      cartaSaleState.agioVenda=Math.max(-50,Math.min(50,Number(cartaSaleState.agioVenda)||0));
+      cartaSaleState.inccAnual=Math.max(0,Math.min(100,Number(cartaSaleState.inccAnual)||0));
+    };
+
+    function calcCartaSale(p){
+      const pr=parcela(p.valorCarta,p.prazo,'reduzida');
+      let prc=pr,capitalParcelas=0;
+      for(let m=1;m<=p.mesContemplacao;m++){
+        if(m>1&&(m-1)%12===0)prc*=1.06;
+        capitalParcelas+=prc;
+      }
+      const creditoCorrigido=p.valorCarta*Math.pow(1+rate(p.inccAnual),Math.max(0,(Math.round(p.mesContemplacao||1)-1))/12);
+      const lanceEmbutido=creditoCorrigido*rate(p.percLanceEmbutido);
+      const capitalAplicado=capitalParcelas+p.lanceDinheiro;
+      const creditoLiquido=Math.max(0,creditoCorrigido-lanceEmbutido);
+      const valorVenda=creditoCorrigido*((Number(p.agioVenda)||0)/100);
+      const valorLiquidoRecebido=valorVenda;
+      const ganhoVenda=valorVenda-capitalAplicado;
+      const roi=capitalAplicado>0?ganhoVenda/capitalAplicado:0;
+      const alavancagemMultiplicador=capitalAplicado>0?creditoLiquido/capitalAplicado:0;
+      return{creditoCorrigido,creditoLiquido,capitalAplicado,valorVenda,valorLiquidoRecebido,ganhoVenda,resultadoBruto:valorLiquidoRecebido,resultadoLiquido:ganhoVenda,roi,alavancagemMultiplicador,tempo:p.mesContemplacao};
+    }
+
+    function renderCartaInputs(){
+      const fields=[
+        ['valorCarta','Valor da carta','select',carta.map(x=>[x.credito,cartaMoney(x.credito)])],
+        ['prazo','Prazo da estrutura','select',[[222,'222 meses'],[202,'202 meses'],[182,'182 meses']]],
+        ['mesContemplacao','Mês de contemplação','range',null,{min:1,max:cartaSaleState.prazo,step:1}],
+        ['percLanceEmbutido','Lance embutido','select',[[0,'0%'],[.3,'30%'],[.5,'50%']]],
+        ['lanceDinheiro','Capital próprio no lance','money',null,{min:0,step:1000}],
+        ['agioVenda','Ágio ou deságio na venda (%)','number',null,{min:-50,max:50,step:1}],
+        ['inccAnual','INCC anual (%)','number',null,{min:0,max:100,step:0.1}]
+      ];
+      document.getElementById('cartaInputs').innerHTML=fields.map(([id,label,type,opts,cfg={}])=>{
+        const attrs=(type==='number'||type==='range'||type==='money')?`${cfg.min!==undefined?` min="${cfg.min}"`:''}${cfg.max!==undefined?` max="${cfg.max}"`:''} step="${cfg.step||1}"`:'';
+        if(type==='range')return `<label class="field"><span>${label}</span><input class="control" data-carta-id="${id}" type="range"${attrs} value="${cartaSaleState[id]}"><div class="month-fine-control"><button class="month-step" type="button" data-carta-month-step="-1" aria-label="Diminuir um mês">-</button><input class="month-input" id="cartaMesContemplacaoValue" data-carta-month-input type="number" min="${cfg.min||1}" max="${cfg.max||cartaSaleState.prazo}" step="1" value="${cartaSaleState[id]}"><span class="month-suffix">meses</span><button class="month-step" type="button" data-carta-month-step="1" aria-label="Aumentar um mês">+</button></div></label>`;
+        return `<label class="field"><span>${label}</span>${type==='select'?`<select class="control" data-carta-id="${id}">${opts.map(([v,t])=>`<option value="${v}" ${Number(cartaSaleState[id])===Number(v)?'selected':''}>${t}</option>`).join('')}</select>`:`<input class="control" data-carta-id="${id}" data-type="${type}" type="${type==='money'?'text':'number'}"${type==='money'?' inputmode="decimal"':''}${attrs} value="${type==='money'?cartaMoney(cartaSaleState[id]):cartaSaleState[id]}">`}</label>`;
+      }).join('');
+      document.querySelectorAll('[data-carta-id]').forEach(el=>{
+        const handleChange=e=>{
+          const id=e.target.dataset.cartaId;
+          cartaSaleState[id]=e.target.dataset.type==='money'?parseMoney(e.target.value):Number(e.target.value)||0;
+          syncCartaSaleDerived();
+          updateCartaInputValues();
+          renderCartaSale();
+        };
+        el.oninput=handleChange;
+        el.onchange=handleChange;
+        if(el.dataset.type==='money')el.onblur=()=>updateCartaInputValues();
+      });
+      document.querySelectorAll('[data-carta-month-step]').forEach(button=>{
+        button.onclick=()=>{
+          cartaSaleState.mesContemplacao+=Number(button.dataset.cartaMonthStep)||0;
+          syncCartaSaleDerived();
+          updateCartaInputValues();
+          renderCartaSale();
+        };
+      });
+      const cartaMonthInput=document.querySelector('[data-carta-month-input]');
+      if(cartaMonthInput){
+        const handleCartaMonthInput=()=>{
+          cartaSaleState.mesContemplacao=Math.round(Number(cartaMonthInput.value)||1);
+          syncCartaSaleDerived();
+          updateCartaInputValues();
+          renderCartaSale();
+        };
+        cartaMonthInput.oninput=handleCartaMonthInput;
+        cartaMonthInput.onchange=handleCartaMonthInput;
+      }
+      updateCartaInputValues();
+    }
+
+    function updateCartaInputValues(){
+      document.querySelectorAll('[data-carta-id]').forEach(el=>{
+        const id=el.dataset.cartaId;
+        if(id==='mesContemplacao')el.max=cartaSaleState.prazo;
+        if(['mesContemplacao','lanceDinheiro','agioVenda','inccAnual'].includes(id)){
+          if(el.dataset.type==='money'&&document.activeElement===el)return;
+          el.value=el.dataset.type==='money'?cartaMoney(cartaSaleState[id]):cartaSaleState[id];
+        }
+      });
+      const mesLabel=document.getElementById('cartaMesContemplacaoValue');
+      if(mesLabel){mesLabel.max=cartaSaleState.prazo;mesLabel.value=cartaSaleState.mesContemplacao;}
+    }
+
+    function renderCartaSale(){
+      syncCartaSaleDerived();
+      updateCartaInputValues();
+      const r=calcCartaSale(cartaSaleState),ok=r.resultadoLiquido>=0;
+      document.getElementById('cartaImpact').innerHTML=`<div>O crédito corrigido projetado é de <strong class="${cartaTextTone(r.creditoCorrigido)}">${cartaMoney(r.creditoCorrigido)}</strong>.</div><div>A venda estimada da carta representa <strong class="${cartaTextTone(r.valorVenda)}">${cartaMoney(r.valorVenda)}</strong>.</div><div>O lucro/prejuízo líquido estimado é de <strong class="${cartaTextTone(r.resultadoLiquido)}">${cartaMoney(r.resultadoLiquido)}</strong>, com ROI de <strong class="${cartaTextTone(r.roi)}">${cartaPercent(r.roi*100)}</strong> em ${r.tempo} meses.</div>`;
+      document.getElementById('cartaDashboard').innerHTML=
+        metric('Crédito corrigido',cartaMoney(r.creditoCorrigido),`Valor da carta atualizado pelo INCC de ${String(cartaSaleState.inccAnual).replace('.',',')}% a.a. até o mês de contemplação.`,cartaTone(r.creditoCorrigido))+
+        metric('Capital aplicado',cartaMoney(r.capitalAplicado),'Parcelas pagas até a contemplação somadas ao capital próprio no lance.',cartaTone(r.capitalAplicado))+
+        metric('Valor da venda da carta',cartaMoney(r.valorVenda),'Crédito corrigido multiplicado pelo percentual de ágio ou deságio informado.',cartaTone(r.valorVenda))+
+        metric('Lucro/Prejuízo Líquido na Venda',cartaMoney(r.resultadoLiquido),'Valor da venda da carta menos capital aplicado.',cartaTone(r.resultadoLiquido))+
+        metric('ROI estimado',cartaPercent(r.roi*100),'Lucro ou prejuízo líquido dividido pelo capital aplicado.',cartaTone(r.roi))+
+        metric('Tempo até realização',`${r.tempo} meses`,'Prazo estimado até a contemplação e potencial venda da carta.');
+    }
+
+    document.getElementById('presentationBtn').onclick=()=>{
+      const app=document.getElementById('app');
+      app.classList.toggle('presentation');
+      document.getElementById('presentationBtn').textContent=app.classList.contains('presentation')?'Voltar aos ajustes':'Modo apresentação';
+    };
+
+    document.querySelectorAll('.tab-button').forEach(button=>{
+      button.addEventListener('click',()=>{
+        const target=button.dataset.tab;
+        document.querySelectorAll('.tab-button').forEach(item=>item.classList.toggle('active',item===button));
+        document.querySelectorAll('.tab-panel').forEach(panel=>panel.classList.toggle('active',panel.id===`tab-${target}`));
+        const comparison=document.getElementById('comparisonSection');
+        if(comparison) comparison.hidden=target!=='short';
+        if(target==='carta') renderCartaSale();
+        renderComparison();
+      });
+    });
+
+    syncDerived();
+    renderInputs();
+    render();
+    syncCartaSaleDerived();
+    renderCartaInputs();
+    renderCartaSale();
+  </script>
+</body>
+</html>
